@@ -1,0 +1,53 @@
+<p>product-list!</p>
+<label>Nhập tên sản phẩm</label>
+<input type="text" [(ngModel)]="newName">
+<label>Nhập giá sản phẩm</label>
+<input type="number" [(ngModel)]="newPrice">
+<label>Nhập số lượng sản phẩm</label>
+<input type="number" [(ngModel)]="newQuantity">
+<button type="button" (click)="addProduct()">Thêm</button>
+<button type="button" (click)="updateProduct()">Cập nhật</button>
+<button type="button" (click)="cancelId()">Hủy cập nhật</button>
+@for (product of products; track product.id) {
+  <div>
+<!--    @if (product.quantity == 0) {-->
+<!--      <h1>ID : {{product.id}}</h1>-->
+<!--      <h1>Tên sản phẩm : {{product.name}}</h1>-->
+<!--      <p> Giá sản phẩm : {{product.price}}</p>-->
+<!--      <p> Đã hết hàng</p>-->
+<!--      <button (click)="editProduct(product.id)">-->
+<!--        Sửa-->
+<!--      </button>-->
+<!--      <button (click)="deleteProduct(product.id)">-->
+<!--        Xóa-->
+<!--      </button>-->
+<!--    } @else {-->
+<!--      <h1>ID : {{product.id}}</h1>-->
+<!--      <h1>Tên sản phẩm : {{product.name}}</h1>-->
+<!--      <p> Giá sản phẩm : {{product.price}}</p>-->
+<!--      <p> Số lượng : {{product.quantity}}</p>-->
+
+<!--      <button (click)="editProduct(product.id)">-->
+<!--        Sửa-->
+<!--      </button>-->
+<!--      <button (click)="deleteProduct(product.id)">-->
+<!--        Xóa-->
+<!--      </button>-->
+<!--    }-->
+    <app-product-item
+      [id]="product.id"
+      [name]="product.name"
+      [price]="product.price"
+      [quantity]="product.quantity"
+      (delete)="handleDelete($event)"
+      (update)="handleUpdate($event)"
+      >
+    </app-product-item>
+
+    <button (click)="handleUpdate(product.id)">Sửa</button>
+    <button (click)="handleDelete(product.id)">Xóa</button>
+    <button (click)="viewDetail(product.id, product.name)">
+      Xem chi tiết
+    </button>
+  </div>
+}

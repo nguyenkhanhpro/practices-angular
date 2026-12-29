@@ -1,0 +1,20 @@
+<h2>Máy tính đơn giản</h2>
+
+<div>
+  <label>Số thứ nhất:</label>
+  <input type="number" [(ngModel)]="number1">
+</div>
+
+<div>
+  <label>Số thứ hai:</label>
+  <input type="number" [(ngModel)]="number2">
+</div>
+
+<div>
+  <button (click)="add()">+</button>
+  <button (click)="subtract()">-</button>
+  <button (click)="multiply()">*</button>
+  <button (click)="divide()">/</button>
+</div>
+
+<h3>Kết quả: {{ result }}</h3>
