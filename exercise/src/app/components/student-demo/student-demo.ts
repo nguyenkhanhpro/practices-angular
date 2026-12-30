@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { StudentInfo } from '../student-info/student-info';
+import { count } from 'rxjs';
 
 @Component({
   selector: 'app-student-demo',
@@ -12,9 +13,13 @@ export class StudentDemo {
   // changeName() {
   //   this.studentName = 'Khanh';
   // }
-
+  count = 0;
   stopCountDown = true;
   toggleStudent() {
     this.stopCountDown = !this.stopCountDown;
   }
+  updateCount(value: number) {
+    this.count = value;
+  }
+
 }

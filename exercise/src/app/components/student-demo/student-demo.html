@@ -13,5 +13,10 @@
 </button>
 
 @if ( stopCountDown) {
-  <app-student-info></app-student-info>
+  <app-student-info
+    (countChange)="updateCount($event)"
+  ></app-student-info>
+
 }
+
+<p>Giá trị bộ đếm {{count}}</p>

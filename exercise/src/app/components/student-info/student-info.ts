@@ -1,4 +1,14 @@
-import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 
 @Component({
   selector: 'app-student-info',
@@ -41,19 +51,25 @@ import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@
 // }
 export class StudentInfo implements OnInit, OnDestroy {
   count: number = 0;
-  private timer : ReturnType<typeof setInterval> | undefined;
+  @Output() countChange = new EventEmitter<number>();
+  private timer: ReturnType<typeof setInterval> | undefined;
+
+  constructor(private cdr: ChangeDetectorRef) {}
+
   ngOnInit() {
     this.timer = setInterval(() => {
       this.count++;
-      console.log('Counter', this.count);
-    },1000);
+      this.countChange.emit(this.count);
+      console.log('Counter:', this.count);
 
+      this.cdr.markForCheck();
+    }, 1000);
   }
+
   ngOnDestroy() {
-    if (this.timer != undefined) {
+    if (this.timer !== undefined) {
       clearInterval(this.timer);
-      console.log("Đã dừng bộ đếm")
+      console.log('Đã dừng bộ đếm');
     }
   }
 }
-
