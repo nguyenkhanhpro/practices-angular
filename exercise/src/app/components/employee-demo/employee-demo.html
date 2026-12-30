@@ -1,0 +1,38 @@
+<form [formGroup] = "employeeForm" (ngSubmit)="employeeFormSubmit()">
+  <div>
+    <label>Họ và tên : </label>
+    <input type="text" formControlName="name">
+  </div>
+  <div>
+    <label> Tuổi : </label>
+    <input type="number" formControlName="age">
+  </div>
+  <div>
+    <label> Email : </label>
+    <input type="text" formControlName="email">
+  </div>
+  <div>
+    <label> Phone : </label>
+    <input type="number" formControlName="phone">
+  </div>
+  <div>
+    <label> Department : </label>
+    <input type="text" formControlName="department">
+  </div>
+  <div>
+    <label> Gender : </label>
+    <input type="text" formControlName="gender">
+  </div>
+  <button type="submit"> Lưu thông tin </button>
+</form>
+
+@for (i of employee; track $index) {
+  <div>
+    <p>Họ và tên {{i.name}}</p>
+    <p>Tuổi {{i.age}}</p>
+    <p>Email {{i.email}}</p>
+    <p>Số điện thoại {{i.phone}}</p>
+    <p>Phòng ban {{i.department}}</p>
+    <p>Giới tính {{i.gender}}</p>
+  </div>
+}
