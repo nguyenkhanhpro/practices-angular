@@ -27,16 +27,33 @@ import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@
 //     }
 //   }
 // }
+// export class StudentInfo implements OnInit, OnDestroy {
+//   constructor() {
+//     console.log('Constructor : Component được tạo');
+//   }
+//   ngOnInit() {
+//     console.log('ngOnInit : component được khởi tạo');
+//   }
+//
+//   ngOnDestroy() {
+//     console.log('ngOnDestroy : Component chuẩn bị bị hủy');
+//   }
+// }
 export class StudentInfo implements OnInit, OnDestroy {
-  constructor() {
-    console.log('Constructor : Component được tạo');
-  }
+  count: number = 0;
+  private timer : ReturnType<typeof setInterval> | undefined;
   ngOnInit() {
-    console.log('ngOnInit : component được khởi tạo');
-  }
+    this.timer = setInterval(() => {
+      this.count++;
+      console.log('Counter', this.count);
+    },1000);
 
+  }
   ngOnDestroy() {
-    console.log('ngOnDestroy : Component chuẩn bị bị hủy');
+    if (this.timer != undefined) {
+      clearInterval(this.timer);
+      console.log("Đã dừng bộ đếm")
+    }
   }
 }
 

@@ -6,12 +6,12 @@
 
 <!--<app-student-info [name] = "studentName"></app-student-info>-->
 
-<h2>Quản lí </h2>
+<h2>Bộ đếm</h2>
 
 <button (click)="toggleStudent()" >
-  Ẩn/ hiện sinh viên
+  Dừng bộ đếm
 </button>
 
-@if ( showStudent) {
+@if ( stopCountDown) {
   <app-student-info></app-student-info>
 }

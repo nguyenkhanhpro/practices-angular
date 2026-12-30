@@ -13,8 +13,8 @@ export class StudentDemo {
   //   this.studentName = 'Khanh';
   // }
 
-  showStudent = true;
+  stopCountDown = true;
   toggleStudent() {
-    this.showStudent = !this.showStudent;
+    this.stopCountDown = !this.stopCountDown;
   }
 }
