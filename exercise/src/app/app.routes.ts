@@ -6,6 +6,7 @@ import {Caculate} from './caculate/caculate';
 import {ProductList} from './product-list/product-list';
 import {ProductDetail} from './product-detail/product-detail';
 import {LifecycleDemo} from './components/lifecycle-demo/lifecycle-demo';
+import { StudentInfo } from './components/student-info/student-info';
 
 export const routes: Routes = [
   {
@@ -30,5 +31,9 @@ export const routes: Routes = [
   {
     path: 'lifecycle-demo',
     component: LifecycleDemo
+  },
+  {
+    path: 'student-info',
+    component: StudentInfo
   }
 ];
