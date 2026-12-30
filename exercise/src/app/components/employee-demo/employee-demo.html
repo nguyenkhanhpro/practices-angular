@@ -1,46 +1,77 @@
-<form [formGroup] = "employeeForm" (ngSubmit)="employeeFormSubmit()">
-  <div>
-    <label>Họ và tên : </label>
-    <input type="text" formControlName="name">
+<!--<form [formGroup] = "employeeForm" (ngSubmit)="employeeFormSubmit()">-->
+<!--  <div>-->
+<!--    <label>Họ và tên : </label>-->
+<!--    <input type="text" formControlName="name">-->
+<!--  </div>-->
+<!--  @if(employeeForm.get('name')?.touched && employeeForm.get('name')?.hasError('required')) {-->
+<!--    <p class = "error">Vui lòng nhập họ và tên</p>-->
+<!--  }-->
+<!--  @if (employeeForm.get('name')?.touched &&-->
+<!--  employeeForm.get('name')?.hasError('minlength')) {-->
+<!--    <p class="error">Họ tên phải có ít nhất 3 ký tự</p>-->
+<!--  }-->
+<!--  <div>-->
+<!--    <label> Tuổi : </label>-->
+<!--    <input type="number" formControlName="age">-->
+<!--  </div>-->
+<!--  <div>-->
+<!--    <label> Email : </label>-->
+<!--    <input type="text" formControlName="email">-->
+<!--  </div>-->
+<!--  <div>-->
+<!--    <label> Phone : </label>-->
+<!--    <input type="number" formControlName="phone">-->
+<!--  </div>-->
+<!--  <div>-->
+<!--    <label> Department : </label>-->
+<!--    <input type="text" formControlName="department">-->
+<!--  </div>-->
+<!--  <div>-->
+<!--    <label> Gender : </label>-->
+<!--    <input type="text" formControlName="gender">-->
+<!--  </div>-->
+<!--  <button type="submit"> Lưu thông tin </button>-->
+<!--</form>-->
+
+<!--@for (i of employee; track $index) {-->
+<!--  <div>-->
+<!--    <p>Họ và tên {{i.name}}</p>-->
+<!--    <p>Tuổi {{i.age}}</p>-->
+<!--    <p>Email {{i.email}}</p>-->
+<!--    <p>Số điện thoại {{i.phone}}</p>-->
+<!--    <p>Phòng ban {{i.department}}</p>-->
+<!--    <p>Giới tính {{i.gender}}</p>-->
+<!--  </div>-->
+<!--}-->
+<form [formGroup]="employeeForm">
+
+  <label>Họ tên:</label>
+  <input type="text" formControlName="name">
+
+  <h3>Danh sách số điện thoại</h3>
+
+  <div formArrayName="phoneNumbers">
+
+    @for (phone of phoneNumbers.controls; track $index) {
+      <div>
+        <input type="text" [formControlName]="$index">
+
+        <button
+          type="button"
+          (click)="removePhone($index)">
+          Xóa
+        </button>
+      </div>
+    }
+
   </div>
-  @if(employeeForm.get('name')?.touched && employeeForm.get('name')?.hasError('required')) {
-    <p class = "error">Vui lòng nhập họ và tên</p>
-  }
-  @if (employeeForm.get('name')?.touched &&
-  employeeForm.get('name')?.hasError('minlength')) {
-    <p class="error">Họ tên phải có ít nhất 3 ký tự</p>
-  }
-  <div>
-    <label> Tuổi : </label>
-    <input type="number" formControlName="age">
-  </div>
-  <div>
-    <label> Email : </label>
-    <input type="text" formControlName="email">
-  </div>
-  <div>
-    <label> Phone : </label>
-    <input type="number" formControlName="phone">
-  </div>
-  <div>
-    <label> Department : </label>
-    <input type="text" formControlName="department">
-  </div>
-  <div>
-    <label> Gender : </label>
-    <input type="text" formControlName="gender">
-  </div>
-  <button type="submit"> Lưu thông tin </button>
+
+  <button type="button" (click)="addPhone()">
+    Thêm số điện thoại
+  </button>
+
+  <button type="button" (click)="submitForm()">
+    Lưu
+  </button>
+
 </form>
-
-@for (i of employee; track $index) {
-  <div>
-    <p>Họ và tên {{i.name}}</p>
-    <p>Tuổi {{i.age}}</p>
-    <p>Email {{i.email}}</p>
-    <p>Số điện thoại {{i.phone}}</p>
-    <p>Phòng ban {{i.department}}</p>
-    <p>Giới tính {{i.gender}}</p>
-  </div>
-}
-
