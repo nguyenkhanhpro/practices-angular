@@ -1,0 +1,34 @@
+
+<form [formGroup]="productForm">
+
+  <label>Tên sản phẩm:</label>
+  <input type="text" formControlName="name">
+  <label>Giá sản phẩm:</label>
+  <input type="text" formControlName="price">
+  <h3>Danh sách ảnh</h3>
+
+  <div formArrayName="images">
+
+    @for (image of images.controls; track $index) {
+      <div>
+        <input type="text" [formControlName]="$index">
+
+        <button
+          type="button"
+          (click)="removeImages($index)">
+          Xóa
+        </button>
+      </div>
+    }
+
+  </div>
+
+  <button type="button" (click)="addImage()">
+    Thêm ảnh
+  </button>
+
+  <button type="button" (click)="submitForm()">
+    Lưu
+  </button>
+
+</form>

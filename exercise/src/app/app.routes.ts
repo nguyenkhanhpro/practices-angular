@@ -9,6 +9,7 @@ import {LifecycleDemo} from './components/lifecycle-demo/lifecycle-demo';
 import { StudentInfo } from './components/student-info/student-info';
 import { StudentDemo } from './components/student-demo/student-demo';
 import { EmployeeDemo } from './components/employee-demo/employee-demo';
+import { ProductDemo } from './components/product-demo/product-demo';
 
 export const routes: Routes = [
   {
@@ -45,5 +46,9 @@ export const routes: Routes = [
   {
     path : 'employee-demo',
     component : EmployeeDemo
+  },
+  {
+    path : 'product-demo',
+    component : ProductDemo
   }
 ];
