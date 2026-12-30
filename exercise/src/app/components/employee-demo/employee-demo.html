@@ -3,6 +3,13 @@
     <label>Họ và tên : </label>
     <input type="text" formControlName="name">
   </div>
+  @if(employeeForm.get('name')?.touched && employeeForm.get('name')?.hasError('required')) {
+    <p class = "error">Vui lòng nhập họ và tên</p>
+  }
+  @if (employeeForm.get('name')?.touched &&
+  employeeForm.get('name')?.hasError('minlength')) {
+    <p class="error">Họ tên phải có ít nhất 3 ký tự</p>
+  }
   <div>
     <label> Tuổi : </label>
     <input type="number" formControlName="age">
@@ -36,3 +43,4 @@
     <p>Giới tính {{i.gender}}</p>
   </div>
 }
+

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-employee-demo',
@@ -9,15 +9,27 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 })
 export class EmployeeDemo {
   employeeForm = new FormGroup({
-    name: new FormControl(''),
-    age: new FormControl(''),
-    email: new FormControl(''),
-    phone: new FormControl(''),
+    name: new FormControl('', [
+      Validators.required,
+      Validators.maxLength(60),
+      Validators.minLength(3),
+    ]),
+    age: new FormControl('', [
+      Validators.required,
+      Validators.min(18),
+      Validators.maxLength(30)
+    ]),
+    email: new FormControl('', [Validators.required, Validators.email]),
+    phone: new FormControl('', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]),
     department: new FormControl(''),
     gender: new FormControl(''),
   });
-  employee : any[] = [];
+  employee: any[] = [];
   employeeFormSubmit() {
+    if (this.employeeForm.invalid) {
+      this.employeeForm.markAllAsTouched();
+      return;
+    }
     this.employee.push(this.employeeForm.value);
     this.employeeForm.reset();
   }
