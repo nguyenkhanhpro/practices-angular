@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'app-student-info',
@@ -17,13 +17,26 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 //   }
 //
 // }
-export class StudentInfo implements OnChanges {
-  @Input() name = '';
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['name']) {
-      console.log('giá trị cũ: ', changes['name'].previousValue);
-      console.log('giá trị mới: ',changes['name'].currentValue);
-      console.log('giá trị ban đầu: ' , changes['name'].firstChange);
-    }
+// export class StudentInfo implements OnChanges {
+//   @Input() name = '';
+//   ngOnChanges(changes: SimpleChanges) {
+//     if (changes['name']) {
+//       console.log('giá trị cũ: ', changes['name'].previousValue);
+//       console.log('giá trị mới: ',changes['name'].currentValue);
+//       console.log('giá trị ban đầu: ' , changes['name'].firstChange);
+//     }
+//   }
+// }
+export class StudentInfo implements OnInit, OnDestroy {
+  constructor() {
+    console.log('Constructor : Component được tạo');
+  }
+  ngOnInit() {
+    console.log('ngOnInit : component được khởi tạo');
+  }
+
+  ngOnDestroy() {
+    console.log('ngOnDestroy : Component chuẩn bị bị hủy');
   }
 }
+

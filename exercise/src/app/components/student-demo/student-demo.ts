@@ -8,8 +8,13 @@ import { StudentInfo } from '../student-info/student-info';
   styleUrl: './student-demo.css',
 })
 export class StudentDemo {
-  studentName = 'Khánh';
-  changeName() {
-    this.studentName = 'Khanh';
+  // studentName = 'Khánh';
+  // changeName() {
+  //   this.studentName = 'Khanh';
+  // }
+
+  showStudent = true;
+  toggleStudent() {
+    this.showStudent = !this.showStudent;
   }
 }

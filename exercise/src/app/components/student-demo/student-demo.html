@@ -1,7 +1,17 @@
-<h2>Quản lí</h2>
+<!--<h2>Quản lí</h2>-->
 
-<button (click)="changeName()">
-  Thay đổi tên
+<!--<button (click)="changeName()">-->
+<!--  Thay đổi tên-->
+<!--</button>-->
+
+<!--<app-student-info [name] = "studentName"></app-student-info>-->
+
+<h2>Quản lí </h2>
+
+<button (click)="toggleStudent()" >
+  Ẩn/ hiện sinh viên
 </button>
 
-<app-student-info [name] = "studentName"></app-student-info>
+@if ( showStudent) {
+  <app-student-info></app-student-info>
+}
