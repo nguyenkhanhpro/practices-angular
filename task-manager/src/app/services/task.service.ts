@@ -24,4 +24,7 @@ export class TaskService {
   deleteTask(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+  searchTasks(keyword: string) {
+    return this.http.get<any[]>( `${this.apiUrl}?search=${encodeURIComponent(keyword)}`);
+  }
 }

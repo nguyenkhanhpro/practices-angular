@@ -29,8 +29,18 @@ let tasks = [
 ];
 
 // GET: Lấy danh sách công việc
+// GET: Tìm kiếm và lấy danh sách công việc
 app.get('/api/tasks', (req, res) => {
-  res.json(tasks);
+  const search = (req.query.search || '').toLowerCase();
+
+  const result = tasks.filter(task => {
+    return (
+      task.title.toLowerCase().includes(search) ||
+      task.description.toLowerCase().includes(search)
+    );
+  });
+
+  res.json(result);
 });
 
 // GET: Lấy chi tiết công việc

@@ -1,1 +1,10 @@
-<p>task-list works!</p>
+<app-task-form
+  (searchChange)="onSearch($event)"
+></app-task-form>
+
+@for (task of tasks; track task.id) {
+  <div>
+    <h3>{{ task.title }}</h3>
+    <p>{{ task.description }}</p>
+  </div>
+}
