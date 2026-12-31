@@ -34,8 +34,19 @@ export class RxjsDemo {
         console.log(result);
       });
   }
+
+  filterEmployee() {
+    of(this.employees).pipe(
+      map(data => data.filter(
+        (item) => item.salary <= 30000)
+      )
+    ).subscribe((result) => {
+      console.log(result);
+    })
+  }
   ngOnInit() {
     this.getEmployee();
     this.increasedEmployee();
+    this.filterEmployee();
   }
 }
