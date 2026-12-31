@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {of, map} from 'rxjs';
+import { of, map, switchMap } from 'rxjs';
 @Component({
   selector: 'app-rxjs-demo',
   imports: [],
@@ -44,9 +44,27 @@ export class RxjsDemo {
       console.log(result);
     })
   }
+  searchEmployee() {
+    of('An')
+      .pipe(
+        switchMap(name => {
+          console.log('Đang tìm nhân viên:', name);
+
+          return of({
+            id: 1,
+            name: name,
+            salary: 12000,
+          });
+        }),
+      )
+      .subscribe((result) => {
+        console.log('Kết quả:', result);
+      });
+  }
   ngOnInit() {
-    this.getEmployee();
-    this.increasedEmployee();
-    this.filterEmployee();
+    // this.getEmployee();
+    // this.increasedEmployee();
+    // this.filterEmployee();
+    this.searchEmployee();
   }
 }
