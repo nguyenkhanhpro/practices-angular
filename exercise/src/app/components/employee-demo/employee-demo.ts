@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 @Component({
   selector: 'app-employee-demo',
@@ -48,5 +49,15 @@ export class EmployeeDemo {
   }
   submitForm() {
     console.log(this.employeeForm.value);
+  }
+
+  searchControl = new FormControl('');
+  ngOnInit() {
+    this.searchControl.valueChanges
+      .pipe(debounceTime(500),
+        distinctUntilChanged())
+      .subscribe((keyword) => {
+        console.log('Từ khóa tìm kiếm', keyword);
+      });
   }
 }
