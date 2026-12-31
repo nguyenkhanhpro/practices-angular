@@ -36,18 +36,16 @@ export class RxjsDemo {
   }
 
   filterEmployee() {
-    of(this.employees).pipe(
-      map(data => data.filter(
-        (item) => item.salary <= 30000)
-      )
-    ).subscribe((result) => {
-      console.log(result);
-    })
+    of(this.employees)
+      .pipe(map((data) => data.filter((item) => item.salary <= 30000)))
+      .subscribe((result) => {
+        console.log(result);
+      });
   }
   searchEmployee() {
     of('An')
       .pipe(
-        switchMap(name => {
+        switchMap((name) => {
           console.log('Đang tìm nhân viên:', name);
 
           return of({
@@ -61,10 +59,20 @@ export class RxjsDemo {
         console.log('Kết quả:', result);
       });
   }
+  searchSalary() {
+    of(this.employees)
+      .pipe(switchMap((data) => of(data.filter((item) => item.salary <= 30000))))
+      .subscribe((result) => {
+        console.log(result);
+      });
+  }
   ngOnInit() {
     // this.getEmployee();
     // this.increasedEmployee();
     // this.filterEmployee();
-    this.searchEmployee();
+    // this.searchEmployee();
+    this.searchSalary();
+
+
   }
 }
