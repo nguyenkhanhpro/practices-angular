@@ -10,6 +10,7 @@ import { StudentInfo } from './components/student-info/student-info';
 import { StudentDemo } from './components/student-demo/student-demo';
 import { EmployeeDemo } from './components/employee-demo/employee-demo';
 import { ProductDemo } from './components/product-demo/product-demo';
+import { RxjsDemo } from './components/rxjs-demo/rxjs-demo';
 
 export const routes: Routes = [
   {
@@ -50,5 +51,9 @@ export const routes: Routes = [
   {
     path : 'product-demo',
     component : ProductDemo
+  },
+  {
+    path : 'rxjs-demo',
+    component : RxjsDemo
   }
 ];
